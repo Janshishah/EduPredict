@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Health Check (/health)",
+    "status": "PASS",
+    "notes": "HTTP 200, samples=800, R2=0.9488"
+  },
+  {
+    "name": "Dashboard Rendering (/)",
+    "status": "PASS",
+    "notes": "HTTP 200, title, 3 charts, and synthetic disclosure present=True"
+  },
+  {
+    "name": "Student Form GET (/predict)",
+    "status": "PASS",
+    "notes": "HTTP 200, all 10 required input fields present"
+  },
+  {
+    "name": "Single Predict - High Performer",
+    "status": "PASS",
+    "notes": "HTTP 200, predicted=91.67/100, suggestions rendered=True"
+  },
+  {
+    "name": "Single Predict - Low Performer",
+    "status": "PASS",
+    "notes": "HTTP 200, predicted=29.11/100 (< 91.67), high-priority tips included"
+  },
+  {
+    "name": "Single Predict - Invalid Inputs",
+    "status": "PASS",
+    "notes": "HTTP 400, all 6 validation errors returned clearly=True"
+  },
+  {
+    "name": "Dashboard Recent History Update",
+    "status": "PASS",
+    "notes": "Recent single predictions appear on dashboard table"
+  },
+  {
+    "name": "Sample CSV Template Download",
+    "status": "PASS",
+    "notes": "HTTP 200, 5 sample rows, all 10 required columns present"
+  },
+  {
+    "name": "Batch Upload - Valid CSV",
+    "status": "PASS",
+    "notes": "HTTP 200, processed 5 rows, download link created=True"
+  },
+  {
+    "name": "Batch Download - Results CSV",
+    "status": "PASS",
+    "notes": "HTTP 200, 5 rows, columns include predicted_marks & performance_level"
+  },
+  {
+    "name": "Batch Download - Results Excel",
+    "status": "PASS",
+    "notes": "HTTP 200, 5 rows readable by openpyxl"
+  },
+  {
+    "name": "Batch Upload - Valid Excel (.xlsx)",
+    "status": "PASS",
+    "notes": "HTTP 200, Excel upload processed cleanly"
+  },
+  {
+    "name": "Batch Invalid - Missing Columns",
+    "status": "PASS",
+    "notes": "HTTP 400, missing column names clearly listed"
+  },
+  {
+    "name": "Batch Invalid - Bad Row Values",
+    "status": "PASS",
+    "notes": "HTTP 400, row-level errors reported for Row 2 and Row 3"
+  },
+  {
+    "name": "Batch Invalid - Unsupported Extension",
+    "status": "PASS",
+    "notes": "HTTP 400, rejected .txt file clearly"
+  },
+  {
+    "name": "Custom 404 Error Handler",
+    "status": "PASS",
+    "notes": "HTTP 404, custom error page rendered"
+  }
+]

@@ -1,0 +1,921 @@
+{
+  "model_name": "Linear Regression (Scikit-learn Pipeline)",
+  "dataset_type": "Synthetic (reproducible, seed=42)",
+  "total_samples": 800,
+  "train_samples": 640,
+  "test_samples": 160,
+  "r2_score": 0.9488,
+  "mae": 2.64,
+  "rmse": 3.39,
+  "avg_marks": 61.87,
+  "avg_attendance": 75.3,
+  "avg_study_hours": 15.1,
+  "median_marks": 61.51,
+  "min_marks": 16.14,
+  "max_marks": 100.0,
+  "level_distribution": {
+    "Needs Improvement": 177,
+    "Average": 397,
+    "Good": 173,
+    "Excellent": 53
+  },
+  "feature_impacts": [
+    {
+      "feature": "midterm_marks",
+      "label": "Midterm Marks",
+      "coefficient": 4.801,
+      "abs_impact": 4.801
+    },
+    {
+      "feature": "previous_marks",
+      "label": "Previous Marks",
+      "coefficient": 3.554,
+      "abs_impact": 3.554
+    },
+    {
+      "feature": "assignment_marks",
+      "label": "Assignment Marks",
+      "coefficient": 2.917,
+      "abs_impact": 2.917
+    },
+    {
+      "feature": "tutoring_support",
+      "label": "Tutoring Support",
+      "coefficient": 2.808,
+      "abs_impact": 2.808
+    },
+    {
+      "feature": "internet_access",
+      "label": "Internet Access",
+      "coefficient": 2.345,
+      "abs_impact": 2.345
+    },
+    {
+      "feature": "study_hours",
+      "label": "Weekly Study Hours",
+      "coefficient": 2.165,
+      "abs_impact": 2.165
+    },
+    {
+      "feature": "attendance_pct",
+      "label": "Attendance (%)",
+      "coefficient": 2.01,
+      "abs_impact": 2.01
+    },
+    {
+      "feature": "class_participation",
+      "label": "Class Participation (1-10)",
+      "coefficient": 1.42,
+      "abs_impact": 1.42
+    },
+    {
+      "feature": "sleep_hours",
+      "label": "Daily Sleep Hours",
+      "coefficient": 0.904,
+      "abs_impact": 0.904
+    }
+  ],
+  "scatter_sample": [
+    {
+      "study_hours": 19.4,
+      "attendance_pct": 56.8,
+      "final_marks": 36.53,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 16.1,
+      "attendance_pct": 67.3,
+      "final_marks": 78.27,
+      "level": "Good"
+    },
+    {
+      "study_hours": 25.5,
+      "attendance_pct": 82.8,
+      "final_marks": 79.47,
+      "level": "Good"
+    },
+    {
+      "study_hours": 18.4,
+      "attendance_pct": 83.3,
+      "final_marks": 65.06,
+      "level": "Average"
+    },
+    {
+      "study_hours": 15.3,
+      "attendance_pct": 59.4,
+      "final_marks": 47.07,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 12.1,
+      "attendance_pct": 74.4,
+      "final_marks": 65.1,
+      "level": "Average"
+    },
+    {
+      "study_hours": 10.1,
+      "attendance_pct": 75.2,
+      "final_marks": 49.78,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 19.9,
+      "attendance_pct": 88.5,
+      "final_marks": 83.07,
+      "level": "Good"
+    },
+    {
+      "study_hours": 26.6,
+      "attendance_pct": 84.5,
+      "final_marks": 86.64,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 16.8,
+      "attendance_pct": 94.4,
+      "final_marks": 75.85,
+      "level": "Good"
+    },
+    {
+      "study_hours": 14.9,
+      "attendance_pct": 92.2,
+      "final_marks": 70.92,
+      "level": "Good"
+    },
+    {
+      "study_hours": 11.5,
+      "attendance_pct": 64.8,
+      "final_marks": 55.04,
+      "level": "Average"
+    },
+    {
+      "study_hours": 9.8,
+      "attendance_pct": 72.6,
+      "final_marks": 59.07,
+      "level": "Average"
+    },
+    {
+      "study_hours": 13.9,
+      "attendance_pct": 67.6,
+      "final_marks": 57.69,
+      "level": "Average"
+    },
+    {
+      "study_hours": 10.7,
+      "attendance_pct": 74.6,
+      "final_marks": 61.98,
+      "level": "Average"
+    },
+    {
+      "study_hours": 17.7,
+      "attendance_pct": 97.2,
+      "final_marks": 70.48,
+      "level": "Good"
+    },
+    {
+      "study_hours": 16.2,
+      "attendance_pct": 88.1,
+      "final_marks": 86.59,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 9.8,
+      "attendance_pct": 58.2,
+      "final_marks": 29.9,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 15.6,
+      "attendance_pct": 61.9,
+      "final_marks": 55.8,
+      "level": "Average"
+    },
+    {
+      "study_hours": 30.2,
+      "attendance_pct": 93.3,
+      "final_marks": 94.34,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 24.3,
+      "attendance_pct": 100.0,
+      "final_marks": 86.52,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 25.4,
+      "attendance_pct": 98.9,
+      "final_marks": 90.11,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 16.7,
+      "attendance_pct": 82.7,
+      "final_marks": 64.55,
+      "level": "Average"
+    },
+    {
+      "study_hours": 24.8,
+      "attendance_pct": 59.7,
+      "final_marks": 72.18,
+      "level": "Good"
+    },
+    {
+      "study_hours": 15.7,
+      "attendance_pct": 62.8,
+      "final_marks": 69.14,
+      "level": "Average"
+    },
+    {
+      "study_hours": 16.6,
+      "attendance_pct": 99.7,
+      "final_marks": 80.49,
+      "level": "Good"
+    },
+    {
+      "study_hours": 17.6,
+      "attendance_pct": 72.3,
+      "final_marks": 58.84,
+      "level": "Average"
+    },
+    {
+      "study_hours": 11.4,
+      "attendance_pct": 35.8,
+      "final_marks": 40.27,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 20.6,
+      "attendance_pct": 75.9,
+      "final_marks": 94.42,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 6.9,
+      "attendance_pct": 46.9,
+      "final_marks": 38.28,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 16.7,
+      "attendance_pct": 75.8,
+      "final_marks": 80.61,
+      "level": "Good"
+    },
+    {
+      "study_hours": 14.3,
+      "attendance_pct": 81.3,
+      "final_marks": 72.29,
+      "level": "Good"
+    },
+    {
+      "study_hours": 17.3,
+      "attendance_pct": 76.7,
+      "final_marks": 63.96,
+      "level": "Average"
+    },
+    {
+      "study_hours": 10.2,
+      "attendance_pct": 70.3,
+      "final_marks": 46.71,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 16.7,
+      "attendance_pct": 79.2,
+      "final_marks": 70.16,
+      "level": "Good"
+    },
+    {
+      "study_hours": 20.2,
+      "attendance_pct": 53.5,
+      "final_marks": 48.22,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 24.0,
+      "attendance_pct": 79.3,
+      "final_marks": 76.68,
+      "level": "Good"
+    },
+    {
+      "study_hours": 14.8,
+      "attendance_pct": 96.2,
+      "final_marks": 62.28,
+      "level": "Average"
+    },
+    {
+      "study_hours": 16.8,
+      "attendance_pct": 89.1,
+      "final_marks": 77.48,
+      "level": "Good"
+    },
+    {
+      "study_hours": 18.5,
+      "attendance_pct": 96.2,
+      "final_marks": 88.74,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 22.6,
+      "attendance_pct": 100.0,
+      "final_marks": 89.38,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 11.4,
+      "attendance_pct": 60.2,
+      "final_marks": 50.0,
+      "level": "Average"
+    },
+    {
+      "study_hours": 16.3,
+      "attendance_pct": 53.7,
+      "final_marks": 45.68,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 23.0,
+      "attendance_pct": 81.2,
+      "final_marks": 72.74,
+      "level": "Good"
+    },
+    {
+      "study_hours": 5.7,
+      "attendance_pct": 90.7,
+      "final_marks": 56.35,
+      "level": "Average"
+    },
+    {
+      "study_hours": 14.9,
+      "attendance_pct": 81.6,
+      "final_marks": 62.25,
+      "level": "Average"
+    },
+    {
+      "study_hours": 10.3,
+      "attendance_pct": 69.6,
+      "final_marks": 46.11,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 12.9,
+      "attendance_pct": 77.2,
+      "final_marks": 51.35,
+      "level": "Average"
+    },
+    {
+      "study_hours": 18.2,
+      "attendance_pct": 64.2,
+      "final_marks": 59.88,
+      "level": "Average"
+    },
+    {
+      "study_hours": 6.7,
+      "attendance_pct": 65.1,
+      "final_marks": 43.08,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 19.5,
+      "attendance_pct": 85.5,
+      "final_marks": 75.8,
+      "level": "Good"
+    },
+    {
+      "study_hours": 9.0,
+      "attendance_pct": 48.6,
+      "final_marks": 31.51,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 12.9,
+      "attendance_pct": 47.6,
+      "final_marks": 49.83,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 13.5,
+      "attendance_pct": 67.3,
+      "final_marks": 66.69,
+      "level": "Average"
+    },
+    {
+      "study_hours": 13.1,
+      "attendance_pct": 70.3,
+      "final_marks": 53.99,
+      "level": "Average"
+    },
+    {
+      "study_hours": 14.2,
+      "attendance_pct": 74.1,
+      "final_marks": 71.08,
+      "level": "Good"
+    },
+    {
+      "study_hours": 22.0,
+      "attendance_pct": 82.5,
+      "final_marks": 81.77,
+      "level": "Good"
+    },
+    {
+      "study_hours": 17.9,
+      "attendance_pct": 80.1,
+      "final_marks": 48.15,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 12.9,
+      "attendance_pct": 77.5,
+      "final_marks": 48.34,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 10.8,
+      "attendance_pct": 83.9,
+      "final_marks": 60.99,
+      "level": "Average"
+    },
+    {
+      "study_hours": 21.9,
+      "attendance_pct": 68.5,
+      "final_marks": 77.17,
+      "level": "Good"
+    },
+    {
+      "study_hours": 10.6,
+      "attendance_pct": 59.7,
+      "final_marks": 45.05,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 11.2,
+      "attendance_pct": 78.2,
+      "final_marks": 62.01,
+      "level": "Average"
+    },
+    {
+      "study_hours": 14.5,
+      "attendance_pct": 59.4,
+      "final_marks": 56.99,
+      "level": "Average"
+    },
+    {
+      "study_hours": 13.8,
+      "attendance_pct": 72.5,
+      "final_marks": 59.03,
+      "level": "Average"
+    },
+    {
+      "study_hours": 14.1,
+      "attendance_pct": 74.5,
+      "final_marks": 49.77,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 12.6,
+      "attendance_pct": 86.5,
+      "final_marks": 69.85,
+      "level": "Average"
+    },
+    {
+      "study_hours": 17.8,
+      "attendance_pct": 83.6,
+      "final_marks": 59.72,
+      "level": "Average"
+    },
+    {
+      "study_hours": 10.9,
+      "attendance_pct": 93.6,
+      "final_marks": 64.85,
+      "level": "Average"
+    },
+    {
+      "study_hours": 11.5,
+      "attendance_pct": 84.1,
+      "final_marks": 57.43,
+      "level": "Average"
+    },
+    {
+      "study_hours": 11.8,
+      "attendance_pct": 97.7,
+      "final_marks": 51.57,
+      "level": "Average"
+    },
+    {
+      "study_hours": 15.4,
+      "attendance_pct": 90.4,
+      "final_marks": 61.4,
+      "level": "Average"
+    },
+    {
+      "study_hours": 9.8,
+      "attendance_pct": 79.5,
+      "final_marks": 58.87,
+      "level": "Average"
+    },
+    {
+      "study_hours": 12.7,
+      "attendance_pct": 64.5,
+      "final_marks": 54.75,
+      "level": "Average"
+    },
+    {
+      "study_hours": 10.4,
+      "attendance_pct": 87.9,
+      "final_marks": 66.01,
+      "level": "Average"
+    },
+    {
+      "study_hours": 12.9,
+      "attendance_pct": 82.8,
+      "final_marks": 58.89,
+      "level": "Average"
+    },
+    {
+      "study_hours": 22.5,
+      "attendance_pct": 82.0,
+      "final_marks": 89.66,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 12.5,
+      "attendance_pct": 55.3,
+      "final_marks": 51.11,
+      "level": "Average"
+    },
+    {
+      "study_hours": 12.0,
+      "attendance_pct": 45.0,
+      "final_marks": 39.23,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 13.9,
+      "attendance_pct": 94.0,
+      "final_marks": 76.96,
+      "level": "Good"
+    },
+    {
+      "study_hours": 11.8,
+      "attendance_pct": 68.3,
+      "final_marks": 46.68,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 17.4,
+      "attendance_pct": 83.5,
+      "final_marks": 62.86,
+      "level": "Average"
+    },
+    {
+      "study_hours": 13.0,
+      "attendance_pct": 74.5,
+      "final_marks": 42.64,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 17.6,
+      "attendance_pct": 75.5,
+      "final_marks": 68.5,
+      "level": "Average"
+    },
+    {
+      "study_hours": 19.9,
+      "attendance_pct": 70.4,
+      "final_marks": 71.0,
+      "level": "Good"
+    },
+    {
+      "study_hours": 16.1,
+      "attendance_pct": 77.9,
+      "final_marks": 70.48,
+      "level": "Good"
+    },
+    {
+      "study_hours": 8.4,
+      "attendance_pct": 53.2,
+      "final_marks": 57.89,
+      "level": "Average"
+    },
+    {
+      "study_hours": 8.5,
+      "attendance_pct": 82.2,
+      "final_marks": 66.7,
+      "level": "Average"
+    },
+    {
+      "study_hours": 13.8,
+      "attendance_pct": 76.3,
+      "final_marks": 68.19,
+      "level": "Average"
+    },
+    {
+      "study_hours": 9.0,
+      "attendance_pct": 56.5,
+      "final_marks": 41.11,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 14.1,
+      "attendance_pct": 86.6,
+      "final_marks": 65.63,
+      "level": "Average"
+    },
+    {
+      "study_hours": 13.1,
+      "attendance_pct": 66.4,
+      "final_marks": 47.62,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 16.1,
+      "attendance_pct": 57.7,
+      "final_marks": 36.21,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 21.3,
+      "attendance_pct": 88.2,
+      "final_marks": 69.96,
+      "level": "Average"
+    },
+    {
+      "study_hours": 21.9,
+      "attendance_pct": 72.6,
+      "final_marks": 47.44,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 12.6,
+      "attendance_pct": 59.7,
+      "final_marks": 41.71,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 10.0,
+      "attendance_pct": 71.7,
+      "final_marks": 44.55,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 16.0,
+      "attendance_pct": 79.8,
+      "final_marks": 87.79,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 12.8,
+      "attendance_pct": 74.4,
+      "final_marks": 59.98,
+      "level": "Average"
+    },
+    {
+      "study_hours": 18.4,
+      "attendance_pct": 60.6,
+      "final_marks": 72.59,
+      "level": "Good"
+    },
+    {
+      "study_hours": 24.1,
+      "attendance_pct": 100.0,
+      "final_marks": 87.57,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 18.0,
+      "attendance_pct": 63.1,
+      "final_marks": 62.63,
+      "level": "Average"
+    },
+    {
+      "study_hours": 22.9,
+      "attendance_pct": 57.9,
+      "final_marks": 55.55,
+      "level": "Average"
+    },
+    {
+      "study_hours": 16.8,
+      "attendance_pct": 63.0,
+      "final_marks": 57.7,
+      "level": "Average"
+    },
+    {
+      "study_hours": 18.5,
+      "attendance_pct": 71.9,
+      "final_marks": 44.51,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 9.1,
+      "attendance_pct": 56.2,
+      "final_marks": 33.93,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 5.6,
+      "attendance_pct": 73.4,
+      "final_marks": 48.59,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 28.0,
+      "attendance_pct": 70.1,
+      "final_marks": 67.68,
+      "level": "Average"
+    },
+    {
+      "study_hours": 12.7,
+      "attendance_pct": 75.2,
+      "final_marks": 59.83,
+      "level": "Average"
+    },
+    {
+      "study_hours": 12.3,
+      "attendance_pct": 86.2,
+      "final_marks": 47.15,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 7.7,
+      "attendance_pct": 77.9,
+      "final_marks": 61.81,
+      "level": "Average"
+    },
+    {
+      "study_hours": 15.4,
+      "attendance_pct": 97.9,
+      "final_marks": 75.01,
+      "level": "Good"
+    },
+    {
+      "study_hours": 8.6,
+      "attendance_pct": 53.6,
+      "final_marks": 46.9,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 19.7,
+      "attendance_pct": 82.8,
+      "final_marks": 75.83,
+      "level": "Good"
+    },
+    {
+      "study_hours": 17.0,
+      "attendance_pct": 62.6,
+      "final_marks": 51.29,
+      "level": "Average"
+    },
+    {
+      "study_hours": 14.3,
+      "attendance_pct": 72.9,
+      "final_marks": 65.59,
+      "level": "Average"
+    },
+    {
+      "study_hours": 12.7,
+      "attendance_pct": 61.9,
+      "final_marks": 51.96,
+      "level": "Average"
+    },
+    {
+      "study_hours": 13.6,
+      "attendance_pct": 90.4,
+      "final_marks": 64.25,
+      "level": "Average"
+    },
+    {
+      "study_hours": 18.7,
+      "attendance_pct": 76.7,
+      "final_marks": 56.89,
+      "level": "Average"
+    },
+    {
+      "study_hours": 13.7,
+      "attendance_pct": 69.8,
+      "final_marks": 48.44,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 12.9,
+      "attendance_pct": 88.2,
+      "final_marks": 69.06,
+      "level": "Average"
+    },
+    {
+      "study_hours": 12.7,
+      "attendance_pct": 85.0,
+      "final_marks": 57.6,
+      "level": "Average"
+    },
+    {
+      "study_hours": 23.5,
+      "attendance_pct": 100.0,
+      "final_marks": 87.74,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 10.9,
+      "attendance_pct": 46.9,
+      "final_marks": 40.71,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 9.7,
+      "attendance_pct": 72.8,
+      "final_marks": 58.19,
+      "level": "Average"
+    },
+    {
+      "study_hours": 16.8,
+      "attendance_pct": 60.0,
+      "final_marks": 53.79,
+      "level": "Average"
+    },
+    {
+      "study_hours": 12.1,
+      "attendance_pct": 93.4,
+      "final_marks": 72.54,
+      "level": "Good"
+    },
+    {
+      "study_hours": 21.7,
+      "attendance_pct": 53.7,
+      "final_marks": 65.84,
+      "level": "Average"
+    },
+    {
+      "study_hours": 15.0,
+      "attendance_pct": 67.0,
+      "final_marks": 60.57,
+      "level": "Average"
+    },
+    {
+      "study_hours": 14.1,
+      "attendance_pct": 90.7,
+      "final_marks": 45.4,
+      "level": "Needs Improvement"
+    },
+    {
+      "study_hours": 13.1,
+      "attendance_pct": 58.9,
+      "final_marks": 57.35,
+      "level": "Average"
+    },
+    {
+      "study_hours": 9.5,
+      "attendance_pct": 94.9,
+      "final_marks": 63.36,
+      "level": "Average"
+    },
+    {
+      "study_hours": 8.7,
+      "attendance_pct": 79.2,
+      "final_marks": 59.09,
+      "level": "Average"
+    },
+    {
+      "study_hours": 18.3,
+      "attendance_pct": 75.0,
+      "final_marks": 58.82,
+      "level": "Average"
+    },
+    {
+      "study_hours": 21.0,
+      "attendance_pct": 90.6,
+      "final_marks": 82.64,
+      "level": "Good"
+    },
+    {
+      "study_hours": 28.4,
+      "attendance_pct": 85.7,
+      "final_marks": 99.15,
+      "level": "Excellent"
+    },
+    {
+      "study_hours": 23.0,
+      "attendance_pct": 90.5,
+      "final_marks": 65.65,
+      "level": "Average"
+    },
+    {
+      "study_hours": 23.5,
+      "attendance_pct": 85.3,
+      "final_marks": 82.27,
+      "level": "Good"
+    },
+    {
+      "study_hours": 16.6,
+      "attendance_pct": 71.5,
+      "final_marks": 59.87,
+      "level": "Average"
+    },
+    {
+      "study_hours": 14.0,
+      "attendance_pct": 66.5,
+      "final_marks": 31.93,
+      "level": "Needs Improvement"
+    }
+  ],
+  "intercept": 59.167
+}

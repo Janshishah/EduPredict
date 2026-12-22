@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Predict Student Performance — EduPredict{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Individual Student Prediction</h1>
+  <p>Enter the student's academic and study details below to estimate final marks out of 100.</p>
+</div>
+
+{% if errors %}
+  <div class="alert alert-error">
+    <strong>Please fix the following input issue(s):</strong>
+    <ul>
+      {% for err in errors %}
+        <li>{{ err }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<section class="card">
+  <form method="POST" action="{{ url_for('predict') }}" id="predictForm">
+    <div class="form-grid">
+      <div class="form-group full-width">
+        <label for="student_name">Student Name</label>
+        <input class="form-control" type="text" id="student_name" name="student_name"
+               maxlength="100" required placeholder="e.g., Aarav Sharma"
+               value="{{ form_data.get('student_name', '') }}" />
+      </div>
+
+      <div class="form-group">
+        <label for="attendance_pct">Attendance Percentage (%)</label>
+        <input class="form-control" type="number" id="attendance_pct" name="attendance_pct"
+               step="0.1" min="0" max="100" required placeholder="0 – 100"
+               value="{{ form_data.get('attendance_pct', '') }}" />
+        <span class="hint">Allowed range: 0 to 100%</span>
+      </div>
+
+      <div class="form-group">
+        <label for="study_hours">Weekly Study Hours</label>
+        <input class="form-control" type="number" id="study_hours" name="study_hours"
+               step="0.5" min="0" max="60" required placeholder="0 – 60"
+               value="{{ form_data.get('study_hours', '') }}" />
+        <span class="hint">Self-study hours per week (0 to 60)</span>
+      </div>
+
+      <div class="form-group">
+        <label for="previous_marks">Previous Marks</label>
+        <input class="form-control" type="number" id="previous_marks" name="previous_marks"
+               step="0.1" min="0" max="100" required placeholder="0 – 100"
+               value="{{ form_data.get('previous_marks', '') }}" />
+        <span class="hint">Marks from previous exam/semester (0 to 100)</span>
+      </div>
+
+      <div class="form-group">
+        <label for="assignment_marks">Assignment Marks</label>
+        <input class="form-control" type="number" id="assignment_marks" name="assignment_marks"
+               step="0.1" min="0" max="100" required placeholder="0 – 100"
+               value="{{ form_data.get('assignment_marks', '') }}" />
+        <span class="hint">Average assignment score (0 to 100)</span>
+      </div>
+
+      <div class="form-group">
+        <label for="midterm_marks">Midterm Marks</label>
+        <input class="form-control" type="number" id="midterm_marks" name="midterm_marks"
+               step="0.1" min="0" max="100" required placeholder="0 – 100"
+               value="{{ form_data.get('midterm_marks', '') }}" />
+        <span class="hint">Midterm exam score (0 to 100)</span>
+      </div>
+
+      <div class="form-group">
+        <label for="class_participation">Class Participation (1–10)</label>
+        <input class="form-control" type="number" id="class_participation" name="class_participation"
+               step="1" min="1" max="10" required placeholder="1 – 10"
+               value="{{ form_data.get('class_participation', '') }}" />
+        <span class="hint">1 = Very low, 10 = Very active</span>
+      </div>
+
+      <div class="form-group">
+        <label for="sleep_hours">Daily Sleep Hours</label>
+        <input class="form-control" type="number" id="sleep_hours" name="sleep_hours"
+               step="0.5" min="3" max="12" required placeholder="e.g., 7.5"
+               value="{{ form_data.get('sleep_hours', '') }}" />
+        <span class="hint">Average hours of sleep per day (3 to 12)</span>
+      </div>
+
+      <div class="form-group">
+        <label for="tutoring_support">Tutoring Support</label>
+        <select class="form-control" id="tutoring_support" name="tutoring_support" required>
+          <option value="">-- Select --</option>
+          <option value="Yes" {% if form_data.get('tutoring_support') == 'Yes' %}selected{% endif %}>Yes</option>
+          <option value="No" {% if form_data.get('tutoring_support') == 'No' %}selected{% endif %}>No</option>
+        </select>
+        <span class="hint">Extra coaching or academic tutoring</span>
+      </div>
+
+      <div class="form-group">
+        <label for="internet_access">Internet Access</label>
+        <select class="form-control" id="internet_access" name="internet_access" required>
+          <option value="">-- Select --</option>
+          <option value="Yes" {% if form_data.get('internet_access') == 'Yes' %}selected{% endif %}>Yes</option>
+          <option value="No" {% if form_data.get('internet_access') == 'No' %}selected{% endif %}>No</option>
+        </select>
+        <span class="hint">Reliable internet access at home</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Predict Final Marks</button>
+      <button type="reset" class="btn btn-secondary">Clear Form</button>
+      <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Batch Prediction — EduPredict{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Batch Prediction (CSV / Excel Upload)</h1>
+  <p>Upload a spreadsheet of multiple students to generate predicted marks, performance levels, and downloadable results.</p>
+</div>
+
+{% if errors %}
+  <div class="alert alert-error">
+    <strong>Upload validation failed ({{ errors|length }} issue{{ 's' if errors|length > 1 else '' }}):</strong>
+    <ul>
+      {% for err in errors %}
+        <li>{{ err }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<section class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+    <div>
+      <h2 class="card-title">Upload Student File</h2>
+      <p class="card-subtitle" style="margin:0;">Supports <code>.csv</code> and <code>.xlsx</code> files (up to 500 rows, max 5 MB).</p>
+    </div>
+    <a class="btn btn-secondary" href="{{ url_for('download_template') }}">Download Sample CSV Template</a>
+  </div>
+
+  <form method="POST" action="{{ url_for('batch') }}" enctype="multipart/form-data">
+    <div class="upload-box" id="uploadBox">
+      <div style="font-weight:700;font-size:1rem;">Choose or drag &amp; drop your CSV / Excel file</div>
+      <div style="color:#64748b;font-size:0.86rem;margin-top:0.2rem;">Make sure your headers match the required columns listed below.</div>
+      <input type="file" id="batchFileInput" name="file" accept=".csv,.xlsx" required />
+      <button type="submit" class="btn btn-primary">Run Batch Predictions</button>
+    </div>
+  </form>
+
+  <div style="margin-top:1.1rem;">
+    <div style="font-size:0.84rem;font-weight:600;color:#475569;">Required columns (case-insensitive):</div>
+    <div class="column-pills">
+      <span class="pill">student_name</span>
+      <span class="pill">attendance_pct</span>
+      <span class="pill">study_hours</span>
+      <span class="pill">previous_marks</span>
+      <span class="pill">assignment_marks</span>
+      <span class="pill">midterm_marks</span>
+      <span class="pill">class_participation</span>
+      <span class="pill">sleep_hours</span>
+      <span class="pill">tutoring_support</span>
+      <span class="pill">internet_access</span>
+    </div>
+  </div>
+</section>
+
+{% if summary and results %}
+  <div class="alert alert-success">
+    Successfully predicted <strong>{{ summary.total_students }}</strong> student(s) from <strong>{{ summary.source_filename }}</strong>.
+  </div>
+
+  <section class="batch-summary-grid">
+    <div class="stat-card">
+      <div class="stat-label">Students Processed</div>
+      <div class="stat-value">{{ summary.total_students }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Average Predicted</div>
+      <div class="stat-value">{{ summary.avg_predicted }}<span style="font-size:1rem;font-weight:600;color:#64748b;">/100</span></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Highest Predicted</div>
+      <div class="stat-value" style="color:#059669;">{{ summary.highest_predicted }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Lowest Predicted</div>
+      <div class="stat-value" style="color:#dc2626;">{{ summary.lowest_predicted }}</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Batch Performance Distribution</h2>
+    <p class="card-subtitle">Count of uploaded students in each performance category.</p>
+    <div class="chart-box chart-box-sm">
+      <canvas id="batchDistributionChart"></canvas>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+      <div>
+        <h2 class="card-title">Prediction Results</h2>
+        <p class="card-subtitle" style="margin:0;">Preview of all predicted students and their top improvement tip.</p>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a class="btn btn-success" href="{{ url_for('download_results', result_id=result_id, fmt='csv') }}">Download CSV Results</a>
+        <a class="btn btn-primary" href="{{ url_for('download_results', result_id=result_id, fmt='xlsx') }}">Download Excel Results</a>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student Name</th>
+            <th>Attendance</th>
+            <th>Study Hrs</th>
+            <th>Prev.</th>
+            <th>Assign.</th>
+            <th>Midterm</th>
+            <th>Predicted Marks</th>
+            <th>Performance Level</th>
+            <th>Top Suggestion</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in results %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td><strong>{{ row.student_name }}</strong></td>
+              <td>{{ row.attendance_pct }}%</td>
+              <td>{{ row.study_hours }}</td>
+              <td>{{ row.previous_marks }}</td>
+              <td>{{ row.assignment_marks }}</td>
+              <td>{{ row.midterm_marks }}</td>
+              <td><strong>{{ "%.2f"|format(row.predicted_marks) }}</strong></td>
+              <td><span class="badge {{ level_badges[row.performance_level] }}">{{ row.performance_level }}</span></td>
+              <td style="min-width:220px;font-size:0.82rem;color:#475569;">{{ row.top_suggestion }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endif %}
+
+<script id="edupredict-chart-data" type="application/json">{{ batch_chart_json | safe }}</script>
+{% endblock %}

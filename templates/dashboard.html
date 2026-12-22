@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — EduPredict{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>EduPredict — Student Performance Predictor</h1>
+    <p>
+      Predict student final marks out of 100 using a Scikit-learn Linear Regression model.
+      Classify performance into four levels and get simple, actionable improvement suggestions.
+    </p>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-white" href="{{ url_for('predict') }}">Predict Student</a>
+    <a class="btn btn-outline-white" href="{{ url_for('batch') }}">Batch CSV / Excel</a>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Training Dataset</div>
+    <div class="stat-value">{{ metrics.total_samples }}</div>
+    <div class="stat-sub">Synthetic student records</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Average Marks</div>
+    <div class="stat-value">{{ metrics.avg_marks }}<span style="font-size:1rem;font-weight:600;color:#64748b;">/100</span></div>
+    <div class="stat-sub">Range: {{ metrics.min_marks }} – {{ metrics.max_marks }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Model R&sup2; Score</div>
+    <div class="stat-value">{{ "%.3f"|format(metrics.r2_score) }}</div>
+    <div class="stat-sub">MAE: {{ metrics.mae }} &middot; RMSE: {{ metrics.rmse }} marks</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Good &amp; Excellent</div>
+    <div class="stat-value">{{ high_performers_pct }}%</div>
+    <div class="stat-sub">Avg study: {{ metrics.avg_study_hours }} hrs/wk</div>
+  </div>
+</section>
+
+<section class="charts-grid">
+  <div class="card">
+    <h2 class="card-title">Performance Level Distribution</h2>
+    <p class="card-subtitle">Breakdown of the {{ metrics.total_samples }} synthetic training records across the four performance tiers.</p>
+    <div class="chart-box">
+      <canvas id="distributionChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Weekly Study Hours vs. Final Marks</h2>
+    <p class="card-subtitle">Sample of 140 training records with linear trend line, colored by performance level.</p>
+    <div class="chart-box">
+      <canvas id="scatterChart"></canvas>
+    </div>
+    <div class="legend-row">
+      <span class="legend-item"><span class="legend-dot" style="background:#dc2626"></span>Needs Improvement (&lt;50)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#d97706"></span>Average (50–69)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#2563eb"></span>Good (70–84)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#059669"></span>Excellent (85+)</span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="card-title">Model Feature Influence</h2>
+  <p class="card-subtitle">
+    Standardized Linear Regression coefficients showing how strongly each factor contributes to estimated marks.
+  </p>
+  <div class="chart-box">
+    <canvas id="featureImpactChart"></canvas>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="card-title">Recent Individual Predictions</h2>
+  <p class="card-subtitle">Students predicted during the current server session (up to 8 most recent).</p>
+  {% if recent_predictions %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Student Name</th>
+            <th>Attendance</th>
+            <th>Study Hrs/Wk</th>
+            <th>Predicted Marks</th>
+            <th>Performance Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in recent_predictions %}
+            <tr>
+              <td>{{ item.timestamp }}</td>
+              <td><strong>{{ item.student_name }}</strong></td>
+              <td>{{ item.attendance_pct }}%</td>
+              <td>{{ item.study_hours }} hrs</td>
+              <td><strong>{{ item.predicted_marks }} / 100</strong></td>
+              <td><span class="badge {{ item.badge_class }}">{{ item.performance_level }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      No predictions yet in this session.
+      <a href="{{ url_for('predict') }}"><strong>Predict your first student</strong></a> or
+      <a href="{{ url_for('batch') }}"><strong>upload a CSV/Excel batch file</strong></a>.
+    </div>
+  {% endif %}
+</section>
+
+<script id="edupredict-chart-data" type="application/json">{{ chart_data_json | safe }}</script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} — EduPredict{% endblock %}
+
+{% block content %}
+<section class="card" style="text-align:center;padding:2.5rem 1.5rem;">
+  <div style="font-size:3rem;font-weight:800;color:#4f46e5;line-height:1;">{{ code }}</div>
+  <h1 style="margin:0.5rem 0 0.4rem;font-size:1.5rem;">{{ title }}</h1>
+  <p style="color:#64748b;max-width:480px;margin:0 auto 1.35rem;">{{ message }}</p>
+  <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Return to Dashboard</a>
+</section>
+{% endblock %}
